@@ -1,0 +1,82 @@
+.cta-section {
+  position: relative;
+  padding: $section-padding 0;
+  background: $color-dark;
+  overflow: hidden;
+
+  .cta-big-text-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 200%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .cta-big-text {
+    font-family: $font-heading;
+    font-size: clamp(5rem, 12vw, 12rem);
+    font-weight: 900;
+    color: rgba($color-white, 0.03);
+    white-space: nowrap;
+    text-transform: uppercase;
+    will-change: transform;
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+
+    @include responsive(mobile) {
+      max-width: 100%;
+    }
+  }
+
+  .cta-title {
+    @include heading-font;
+    font-size: $fs-h1;
+    margin-bottom: 1.5rem;
+    transition: transform 0.5s $ease-out-expo, text-shadow 0.5s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    @include responsive(mobile) {
+      font-size: clamp(1.8rem, 8vw, 3rem);
+    }
+  }
+
+  .cta-description {
+    @include body-font;
+    font-size: $fs-body;
+    color: $color-gray;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+
+    @include responsive(mobile) {
+      font-size: 0.9rem;
+    }
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    @include responsive(mobile) {
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+}

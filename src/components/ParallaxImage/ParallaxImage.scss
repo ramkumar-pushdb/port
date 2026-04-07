@@ -1,0 +1,21 @@
+.parallax-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+
+  .parallax-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: $color-dark;
+    z-index: 2;
+    transform-origin: right;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+    display: block;
+  }
+}

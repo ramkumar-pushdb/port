@@ -1,0 +1,135 @@
+.about-section {
+  background: $color-darker;
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @include responsive(tablet) {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @include responsive(mobile) {
+      gap: 2rem;
+    }
+  }
+
+  .about-content {
+    .about-text-secondary {
+      @include body-font;
+      color: rgba($color-white, 0.5);
+      margin-top: 1.5rem;
+      max-width: 500px;
+
+      @include responsive(mobile) {
+        max-width: 100%;
+      }
+    }
+
+    .about-cta {
+      margin-top: 2.5rem;
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+
+  .about-image {
+    overflow: hidden;
+
+    .about-image-wrapper {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      transition: transform 0.5s $ease-out-expo, box-shadow 0.5s ease;
+
+      @include responsive(mobile) {
+        aspect-ratio: 3/2;
+      }
+
+      &:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .about-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: $color-dark;
+      z-index: 2;
+      transform-origin: right;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .about-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba($color-white, 0.1);
+    margin: 4rem 0;
+
+    @include responsive(mobile) {
+      margin: 2.5rem 0;
+    }
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+
+    @include responsive(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive(mobile) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  .about-stat {
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    transition: transform 0.45s $ease-out-expo, box-shadow 0.45s ease, background 0.3s ease;
+    cursor: default;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-stat-number {
+      font-family: $font-heading;
+      font-size: $fs-h2;
+      font-weight: 800;
+      color: $color-primary;
+      margin-bottom: 0.5rem;
+      transition: text-shadow 0.3s ease;
+    }
+
+    .about-stat-label {
+      font-family: $font-body;
+      font-size: $fs-small;
+      color: $color-gray;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+
+      @include responsive(mobile) {
+        font-size: 0.65rem;
+      }
+    }
+  }
+}

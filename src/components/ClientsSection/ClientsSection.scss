@@ -1,0 +1,111 @@
+.clients-section {
+  background: $color-dark;
+
+  .clients-header {
+    margin-bottom: 4rem;
+  }
+
+  .clients-marquee {
+    overflow: hidden;
+    padding: 2rem 0;
+    margin-bottom: 4rem;
+    border-top: 1px solid rgba($color-white, 0.05);
+    border-bottom: 1px solid rgba($color-white, 0.05);
+
+    .clients-marquee-inner {
+      display: flex;
+      gap: 4rem;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .clients-marquee-item {
+      font-family: $font-heading;
+      font-size: $fs-h3;
+      font-weight: 700;
+      color: rgba($color-white, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+
+    @include responsive(laptop) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include responsive(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include responsive(mobile) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .client-logo {
+    @include glass-effect;
+    @include flex-center;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    transition: transform 0.45s $ease-out-expo, box-shadow 0.45s ease, background 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      background: rgba($color-white, 0.1);
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .client-logo-placeholder {
+      font-family: $font-heading;
+      font-size: $fs-small;
+      font-weight: 600;
+      color: $color-gray;
+      text-align: center;
+    }
+  }
+
+  .clients-industries {
+    text-align: center;
+
+    .industries-title {
+      font-family: $font-heading;
+      font-size: $fs-h4;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .industries-list {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .industry-tag {
+      font-size: $fs-small;
+      padding: 8px 24px;
+      border: 1px solid rgba($color-white, 0.15);
+      border-radius: 30px;
+      color: $color-gray-light;
+      transition: all $transition-fast, transform 0.4s $ease-out-expo, box-shadow 0.4s ease;
+
+      &:hover {
+        color: $color-white;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      @include responsive(mobile) {
+        font-size: $fs-caption;
+        padding: 6px 16px;
+      }
+    }
+  }
+}

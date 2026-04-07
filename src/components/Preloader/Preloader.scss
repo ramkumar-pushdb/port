@@ -1,0 +1,63 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  background: $color-dark;
+  @include flex-center;
+  flex-direction: column;
+
+  .preloader-content {
+    text-align: center;
+    z-index: 2;
+  }
+
+  .preloader-counter {
+    font-family: $font-heading;
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 800;
+    color: $color-white;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .preloader-title {
+    font-family: $font-heading;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: $color-primary;
+    overflow: hidden;
+
+    span {
+      display: inline-block;
+    }
+  }
+
+  .preloader-line {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 2rem auto 0;
+    overflow: hidden;
+    border-radius: 2px;
+
+    .preloader-line-fill {
+      height: 100%;
+      background: $color-primary;
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+  }
+
+  .preloader-bars {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: 1;
+
+    .preloader-bar {
+      flex: 1;
+      background: $color-dark;
+    }
+  }
+}

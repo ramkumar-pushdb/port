@@ -1,0 +1,111 @@
+.testimonials-section {
+  background: $color-darker;
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .testimonials-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .testimonial-quote {
+    transition: transform 0.5s $ease-out-expo;
+
+    &:hover {
+      transform: translateY(-6px);
+    }
+
+    .quote-icon {
+      color: $color-primary;
+      opacity: 0.5;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-text {
+      font-family: $font-heading;
+      font-size: $fs-h4;
+      font-weight: 400;
+      line-height: 1.6;
+      color: $color-white;
+      margin-bottom: 2rem;
+      font-style: italic;
+
+      @include responsive(mobile) {
+        font-size: clamp(1rem, 3.5vw, 1.3rem);
+      }
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: $color-primary;
+      @include flex-center;
+      font-family: $font-heading;
+      font-weight: 700;
+      font-size: $fs-small;
+      transition: box-shadow 0.4s ease, transform 0.4s $ease-out-expo;
+
+      &:hover {
+        transform: scale(1.15);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .testimonial-name {
+      font-family: $font-heading;
+      font-weight: 600;
+      font-size: $fs-body;
+    }
+
+    .testimonial-role {
+      font-size: $fs-caption;
+      color: $color-gray;
+    }
+  }
+
+  .testimonials-nav {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 3rem;
+
+    @include responsive(mobile) {
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba($color-white, 0.2);
+      transition: all $transition-fast;
+
+      @include responsive(mobile) {
+        width: 14px;
+        height: 14px;
+      }
+
+      &.active {
+        background: $color-primary;
+        transform: scale(1.3);
+      }
+
+      &:hover {
+        background: rgba($color-white, 0.4);
+      }
+    }
+  }
+}

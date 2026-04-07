@@ -1,0 +1,163 @@
+.services-section {
+  background: $color-dark;
+
+  .services-header {
+    margin-bottom: 4rem;
+
+    @include responsive(tablet) {
+      margin-bottom: 2.5rem;
+    }
+
+    @include responsive(mobile) {
+      margin-bottom: 1.75rem;
+    }
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba($color-white, 0.08);
+    transition:
+      padding $transition-fast,
+      transform 0.45s $ease-out-expo,
+      box-shadow 0.45s ease,
+      background 0.3s ease;
+    overflow: visible;
+    border-radius: 4px;
+
+    &:last-child {
+      border-bottom: 1px solid rgba($color-white, 0.08);
+    }
+
+    @include responsive(tablet) {
+      grid-template-columns: 60px 1fr auto;
+      gap: 1rem;
+    }
+
+    @include responsive(mobile) {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 2rem 0;
+    }
+
+    &:hover {
+      padding-left: 1rem;
+      transform: translateY(-4px);
+
+      .service-card-arrow {
+        transform: rotate(0) translateY(-3px);
+      }
+
+      @include responsive(mobile) {
+        padding-left: 0;
+        transform: translateY(-3px);
+      }
+    }
+
+    .service-card-image {
+      position: absolute;
+      width: 300px;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transform: scale(0.9);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @include responsive(tablet) {
+        display: none;
+      }
+    }
+
+    .service-card-number {
+      font-family: $font-heading;
+      font-size: $fs-small;
+      font-weight: 600;
+      color: $color-gray;
+      transition: color $transition-fast;
+
+      @include responsive(mobile) {
+        font-size: $fs-caption;
+        margin-bottom: -0.25rem;
+      }
+    }
+
+    .service-card-content {
+      .service-card-title {
+        font-family: $font-heading;
+        font-size: $fs-h4;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        transition: all $transition-fast;
+
+        @include responsive(mobile) {
+          font-size: clamp(1.1rem, 4vw, 1.5rem);
+        }
+      }
+
+      .service-card-desc {
+        font-size: $fs-small;
+        color: $color-gray;
+        max-width: 400px;
+
+        @include responsive(mobile) {
+          font-size: $fs-caption;
+          max-width: 100%;
+        }
+      }
+    }
+
+    .service-card-features {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      @include responsive(mobile) {
+        margin-top: 0.25rem;
+      }
+
+      .service-feature {
+        font-size: $fs-caption;
+        padding: 4px 12px;
+        border: 1px solid rgba($color-white, 0.1);
+        border-radius: 20px;
+        color: $color-gray;
+        white-space: nowrap;
+        transition: border-color $transition-fast, color $transition-fast;
+
+        @include responsive(mobile) {
+          font-size: 0.65rem;
+          padding: 3px 9px;
+        }
+      }
+    }
+
+    .service-card-arrow {
+      transform: rotate(-45deg);
+      transition: all $transition-fast;
+      color: $color-gray;
+
+      @include responsive(mobile) {
+        position: absolute;
+        right: 0;
+        top: 2rem;
+      }
+    }
+  }
+}
